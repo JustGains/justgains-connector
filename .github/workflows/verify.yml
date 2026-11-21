@@ -1,0 +1,24 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Parse every JSON manifest
+        run: |
+          for f in package.json mcp.json .mcp.json glama.json lhm.plugin.json .cursor-plugin/*.json .claude-plugin/*.json mcp-server/package.json mcp-server/tsconfig.json; do
+            bun -e "JSON.parse(await Bun.file('$f').text())" && echo "ok $f"
+          done
+      - name: Install server dependencies
+        run: bun install --frozen-lockfile
+        working-directory: mcp-server
+      - name: Type-check the stdio server
+        run: bunx tsc --noEmit
+        working-directory: mcp-server
