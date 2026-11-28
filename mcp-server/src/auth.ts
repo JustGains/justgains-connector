@@ -129,7 +129,8 @@ export async function login() {
 			scope: SCOPES,
 		})}`
 		console.error(`Open this link to sign in to JustGains:\n\n${authorizeUrl}\n`)
-		const opener = process.platform === 'win32' ? ['cmd', '/c', 'start', '""'] : process.platform === 'darwin' ? ['open'] : ['xdg-open']
+		// Not `cmd /c start` on Windows: cmd cuts the URL at its first `&`.
+		const opener = process.platform === 'win32' ? ['rundll32', 'url.dll,FileProtocolHandler'] : process.platform === 'darwin' ? ['open'] : ['xdg-open']
 		Bun.spawn([...opener, authorizeUrl], { stdout: 'ignore', stderr: 'ignore' })
 		const code = await Promise.race([
 			received,
