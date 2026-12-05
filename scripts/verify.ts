@@ -15,6 +15,12 @@ for (const path of [manifest.logo, manifest.mcpServers, 'README.md', 'LICENSE'])
 }
 const config = JSON.parse(await readFile(resolve(root, manifest.mcpServers), 'utf8'))
 assert.deepEqual(config, { mcpServers: { justgains: { url: 'https://justgains.com/grok/mcp' } } })
+const claudeConfig = JSON.parse(await readFile(resolve(root, '.mcp.json'), 'utf8'))
+assert.deepEqual(claudeConfig, { mcpServers: { justgains: { type: 'http', url: 'https://justgains.com/grok/mcp' } } })
+for (const path of ['.claude-plugin/plugin.json', 'mcp-server/package.json']) {
+  const { version } = JSON.parse(await readFile(resolve(root, path), 'utf8'))
+  assert.equal(version, manifest.version, `${path}: version ${version} differs from .cursor-plugin/plugin.json (${manifest.version})`)
+}
 console.log('PASS package manifest and remote MCP configuration')
 
 const origin = 'https://justgains.com'
