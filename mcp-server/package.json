@@ -12,6 +12,8 @@
   "repository": { "type": "git", "url": "git+https://github.com/JustGains/justgains-connector.git", "directory": "mcp-server" },
   "bugs": { "url": "https://github.com/JustGains/justgains-connector/issues" },
   "homepage": "https://justgains.com/learn/use-justgains-in-claude",
+  "keywords": ["mcp", "model-context-protocol", "justgains", "fitness", "workouts", "nutrition"],
+  "engines": { "bun": ">=1.1.0" },
   "dependencies": { "@modelcontextprotocol/sdk": "1.31.0" },
   "devDependencies": { "@types/bun": "latest", "typescript": "^5.9.0" }
 }
