@@ -110,7 +110,7 @@ export async function login() {
 	})
 	const redirectUri = `http://127.0.0.1:${server.port}/callback`
 	try {
-		const registration = (await fetch(`${ORIGIN}/oauth/register`, {
+		const response = await fetch(`${ORIGIN}/oauth/register`, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({
@@ -118,7 +118,9 @@ export async function login() {
 				redirect_uris: [redirectUri],
 				token_endpoint_auth_method: 'none',
 			}),
-		}).then(response => response.json())) as { client_id: string }
+		})
+		if (!response.ok) throw new Error(`JustGains client registration failed (HTTP ${response.status}).`)
+		const registration = (await response.json()) as { client_id: string }
 		const authorizeUrl = `${ORIGIN}/oauth/authorize?${new URLSearchParams({
 			response_type: 'code',
 			client_id: registration.client_id,
